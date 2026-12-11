@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# Dataset (large files)
+Dataset.zip
+A Database of Leaf Images/
+
+# Processed data (can be regenerated)
+backend/processed/
+backend/logs/*.png
+backend/logs/*.jpg
+
+# Model checkpoints (large files)
+backend/checkpoints/*.pth
+backend/checkpoints/*.pt
+backend/checkpoints/*.pkl
+# Keep the directory but exclude large models
+# Uncomment if you want to include trained models
+# !backend/checkpoints/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables
+.env
+.env.local

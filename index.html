@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraScan AI — Universal Plant Health Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Living Botanical Canvas Background -->
+  <canvas id="botanical-bg" aria-hidden="true"></canvas>
+
+  <!-- Ambient Leaf Venation & Bioluminescent Glows -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="glow-orb orb-emerald"></div>
+    <div class="glow-orb orb-lime"></div>
+    <div class="glow-orb orb-amber"></div>
+    <svg class="venation-overlay venation-left" viewBox="0 0 400 600" fill="none">
+      <path d="M-20 620 C80 460, 140 310, 260 120" stroke="url(#veinGrad)" stroke-width="1.4" />
+      <path d="M62 490 C130 460, 185 435, 240 415" stroke="url(#veinGrad)" stroke-width="1" />
+      <path d="M110 390 C175 350, 240 318, 305 290" stroke="url(#veinGrad)" stroke-width="1" />
+      <path d="M168 280 C225 235, 285 200, 345 170" stroke="url(#veinGrad)" stroke-width="0.9" />
+      <path d="M110 390 C65 340, 35 280, 10 215" stroke="url(#veinGrad)" stroke-width="0.9" />
+      <defs>
+        <linearGradient id="veinGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#a3e635" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="venation-overlay venation-right" viewBox="0 0 400 600" fill="none">
+      <path d="M420 -20 C310 150, 250 300, 140 500" stroke="url(#veinGradR)" stroke-width="1.4" />
+      <path d="M330 120 C260 155, 205 180, 145 205" stroke="url(#veinGradR)" stroke-width="1" />
+      <path d="M275 225 C210 265, 150 295, 85 330" stroke="url(#veinGradR)" stroke-width="1" />
+      <path d="M215 340 C160 385, 110 420, 50 455" stroke="url(#veinGradR)" stroke-width="0.9" />
+      <defs>
+        <linearGradient id="veinGradR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="app-shell">
+    <!-- Top Navigation / Brand Bar -->
+    <header class="topbar">
+      <a href="#" class="brand" aria-label="FloraScan AI Home">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M18 4C10 6 5.5 13 6 21C6.4 27 11.5 31.5 18 32C24.5 31.5 29.6 27 30 21C30.5 13 26 6 18 4Z"
+              stroke="url(#leafStroke)"
+              stroke-width="1.8"
+              fill="rgba(16, 185, 129, 0.12)"
+            />
+            <path d="M18 8V29" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M18 14L24 10.5M18 19.5L25 16M18 17L11.5 13.5M18 23L12 19.5" stroke="#a3e635" stroke-width="1.2" stroke-linecap="round" />
+            <circle cx="18" cy="14" r="1.8" fill="#a3e635" />
+            <circle cx="24" cy="10.5" r="1.3" fill="#34d399" />
+            <circle cx="12" cy="19.5" r="1.3" fill="#34d399" />
+            <defs>
+              <linearGradient id="leafStroke" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6ee7b7" />
+                <stop offset="1" stop-color="#a3e635" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">FloraScan <span class="brand-ai">AI</span></span>
+          <span class="brand-sub">Universal Plant Health System</span>
+        </div>
+      </a>
+
+      <div class="status-cluster">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Vision Studio Ready</span>
+        </div>
+        <div class="dataset-pill" title="Model & dataset integration upcoming">
+          <span class="mono">MODEL: STANDBY</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Upload Stage -->
+    <main class="stage">
+      <section class="hero-intro">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>HOLISTIC BOTANICAL DIAGNOSTICS</span>
+          <span class="eyebrow-line"></span>
+        </div>
+        <h1>
+          Complete Plant Health Assessment,
+          <span class="gradient-text">From a Single Photograph</span>
+        </h1>
+        <p class="hero-desc">
+          Upload a clear image of any <strong>leaf, flower, fruit, or stem</strong>. FloraScan AI is
+          designed to perform deep visual examination, evaluate overall vitality, forecast risks,
+          and generate an actionable recovery report.
+        </p>
+      </section>
+
+      <!-- Specimen Upload Card -->
+      <section class="upload-studio" aria-label="Plant Specimen Upload">
+        <!-- Specimen Part Selector -->
+        <div class="studio-toolbar">
+          <div class="toolbar-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
+            </svg>
+            <span>Specimen Focus</span>
+          </div>
+          <div class="part-selector" role="radiogroup" aria-label="Select plant part">
+            <button type="button" class="part-chip active" data-part="auto" aria-checked="true" role="radio">
+              <span class="chip-icon">✦</span> Auto-Detect
+            </button>
+            <button type="button" class="part-chip" data-part="leaf" aria-checked="false" role="radio">
+              <span class="chip-icon">🌿</span> Leaf
+            </button>
+            <button type="button" class="part-chip" data-part="flower" aria-checked="false" role="radio">
+              <span class="chip-icon">🌸</span> Flower
+            </button>
+            <button type="button" class="part-chip" data-part="fruit" aria-checked="false" role="radio">
+              <span class="chip-icon">🍎</span> Fruit
+            </button>
+            <button type="button" class="part-chip" data-part="stem" aria-checked="false" role="radio">
+              <span class="chip-icon">🎋</span> Stem
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropzone (Idle State) -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload plant image by clicking, dragging, or pasting">
+          <!-- Optical Viewfinder Corners -->
+          <span class="reticle tl"></span>
+          <span class="reticle tr"></span>
+          <span class="reticle bl"></span>
+          <span class="reticle br"></span>
+
+          <input id="file-input" type="file" accept="image/*" hidden />
+
+          <div class="dropzone-content">
+            <div class="scanner-emblem">
+              <div class="orbit-ring ring-outer"></div>
+              <div class="orbit-ring ring-inner"></div>
+              <div class="emblem-core">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+              </div>
+            </div>
+
+            <h2 class="drop-title">Drop your plant specimen here</h2>
+            <p class="drop-subtitle">
+              Drag &amp; drop a photo, <span class="browse-link">browse from device</span>, or press
+              <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste from clipboard
+            </p>
+
+            <div class="format-badges">
+              <span class="format-badge">JPG / JPEG</span>
+              <span class="format-badge">PNG</span>
+              <span class="format-badge">WEBP</span>
+              <span class="format-badge">HEIC / High-Res</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview & Optical Inspection State (Hidden until image uploaded) -->
+        <div id="preview-stage" class="preview-stage hidden" aria-live="polite">
+          <div class="preview-viewport">
+            <div class="viewport-frame" id="viewport-frame">
+              <img id="preview-image" alt="Uploaded plant specimen preview" />
+              <div class="scan-beam" id="scan-beam"></div>
+              <div class="micro-grid hidden" id="micro-grid"></div>
+              <span class="reticle tl"></span>
+              <span class="reticle tr"></span>
+              <span class="reticle bl"></span>
+              <span class="reticle br"></span>
+              <div class="viewport-badge">
+                <span class="pulse-dot"></span>
+                <span id="viewport-part-label">SPECIMEN: AUTO-DETECT</span>
+              </div>
+            </div>
+
+            <div class="viewport-controls">
+              <button type="button" id="toggle-grid-btn" class="ctrl-btn" title="Toggle botanical measurement grid">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+                </svg>
+                Grid Overlay
+              </button>
+              <button type="button" id="rescan-btn" class="ctrl-btn" title="Replay optical scan sweep">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                </svg>
+                Rescan Optics
+              </button>
+              <button type="button" id="replace-btn" class="ctrl-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Replace Image
+              </button>
+              <button type="button" id="clear-btn" class="ctrl-btn ctrl-danger">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                  <path d="M10 11v6M14 11v6" />
+                </svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Specimen Telemetry & Chromatic Signature (Real client-side data) -->
+          <aside class="specimen-telemetry">
+            <div class="telemetry-header">
+              <span class="telemetry-tag">SPECIMEN TELEMETRY</span>
+              <span class="ready-chip">CAPTURED</span>
+            </div>
+
+            <div class="meta-list">
+              <div class="meta-item">
+                <span class="meta-key">File Name</span>
+                <span class="meta-val mono" id="meta-name">—</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-key">Resolution</span>
+                <span class="meta-val mono" id="meta-dims">—</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-key">File Size</span>
+                <span class="meta-val mono" id="meta-size">—</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-key">Target Part</span>
+                <span class="meta-val mono" id="meta-part">Auto-Detect</span>
+              </div>
+            </div>
+
+            <div class="palette-box">
+              <div class="palette-title">
+                <span>Extracted Chromatic Signature</span>
+                <span class="mono subtle">RGB</span>
+              </div>
+              <div class="swatches" id="color-swatches"></div>
+            </div>
+
+            <div class="pipeline-notice">
+              <div class="notice-icon">⚡</div>
+              <div>
+                <strong>Specimen Staged for AI Pipeline</strong>
+                <p>
+                  Image pre-processed in browser. Connect your trained dataset &amp; inference API
+                  to unlock full health scoring, risk prediction, and solution reports.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Analysis Results with Interactive Charts -->
+          <div id="results-section" class="results-section hidden">
+            <div class="results-header">
+              <div class="results-title-group">
+                <span class="results-tag">AI ANALYSIS RESULTS</span>
+                <span class="results-subtitle">Interactive Multi-Model Diagnostic Telemetry</span>
+              </div>
+              <div id="results-status-badge" class="results-status-badge">READY</div>
+            </div>
+
+            <!-- Primary Diagnostic Charts Row -->
+            <div class="charts-grid-top">
+              <!-- Confidence Gauge Chart -->
+              <div class="chart-card chart-card-gauge">
+                <div class="chart-card-head">
+                  <div>
+                    <h4>Diagnostic Confidence</h4>
+                    <span class="chart-hint">EfficientNet-B3 certainty</span>
+                  </div>
+                  <span class="chart-pill" id="confidence-pill">--</span>
+                </div>
+                <div class="chart-canvas-wrap gauge-wrap">
+                  <canvas id="confidence-chart"></canvas>
+                  <div class="gauge-center">
+                    <div class="chart-value" id="confidence-value">--%</div>
+                    <div class="gauge-label" id="confidence-sub">Model Score</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multi-Axis Health Radar Chart -->
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <h4>Botanical Health Radar</h4>
+                    <span class="chart-hint">5-axis diagnostic profile</span>
+                  </div>
+                  <span class="chart-pill">RADAR</span>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="radar-chart"></canvas>
+                </div>
+              </div>
+
+              <!-- Top Species & Health Predictions -->
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <h4>Classification Breakdown</h4>
+                    <span class="chart-hint">Top predictions from 20 classes</span>
+                  </div>
+                  <div class="chart-toggle-group" role="group" aria-label="Classification view">
+                    <button type="button" class="chart-toggle active" data-species-mode="top">Top 6</button>
+                    <button type="button" class="chart-toggle" data-species-mode="split">Health Split</button>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap">
+                  <canvas id="species-chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Distribution Charts Row -->
+            <div class="charts-grid-bottom">
+              <!-- Severity Distribution Chart -->
+              <div class="chart-card chart-card-wide">
+                <div class="chart-card-head">
+                  <div>
+                    <h4>Severity Level Distribution</h4>
+                    <span class="chart-hint">Random Forest probability spread</span>
+                  </div>
+                  <div class="chart-head-right">
+                    <span class="chart-value-badge" id="severity-value">--</span>
+                    <div class="chart-toggle-group" role="group" aria-label="Severity chart type">
+                      <button type="button" class="chart-toggle active" data-severity-type="bar">Bar</button>
+                      <button type="button" class="chart-toggle" data-severity-type="polarArea">Polar</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap tall-wrap">
+                  <canvas id="severity-chart"></canvas>
+                </div>
+              </div>
+
+              <!-- Risk Escalation Chart -->
+              <div class="chart-card chart-card-wide">
+                <div class="chart-card-head">
+                  <div>
+                    <h4>Spread Risk Trajectory</h4>
+                    <span class="chart-hint">Risk escalation curve</span>
+                  </div>
+                  <div class="chart-head-right">
+                    <span class="chart-value-badge" id="risk-value">--</span>
+                    <div class="chart-toggle-group" role="group" aria-label="Risk chart type">
+                      <button type="button" class="chart-toggle active" data-risk-type="line">Area</button>
+                      <button type="button" class="chart-toggle" data-risk-type="doughnut">Ring</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap tall-wrap">
+                  <canvas id="risk-chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Metrics -->
+            <div class="metrics-panel">
+              <h4>Detailed Metrics</h4>
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <span class="metric-label">Species</span>
+                  <span class="metric-value" id="metric-species">--</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Category</span>
+                  <span class="metric-value" id="metric-category">--</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Health Status</span>
+                  <span class="metric-value" id="metric-health">--</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Visible Parts</span>
+                  <span class="metric-value" id="metric-parts">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-panel">
+              <h4>Treatment Recommendations</h4>
+              <ul id="recommendations-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="upload-error" class="upload-error hidden" role="alert"></div>
+      </section>
+
+      <!-- Holistic Assessment Architecture Strip -->
+      <section class="pipeline-strip" aria-label="FloraScan AI Assessment Pipeline">
+        <div class="pipe-step">
+          <span class="pipe-num mono">01</span>
+          <div>
+            <h3>Visual Examination</h3>
+            <p>Lesions, chlorosis, texture &amp; morphology</p>
+          </div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="pipe-num mono">02</span>
+          <div>
+            <h3>Health Evaluation</h3>
+            <p>Vitality index beyond disease labels</p>
+          </div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="pipe-num mono">03</span>
+          <div>
+            <h3>Risk Prediction</h3>
+            <p>Spread probability &amp; stress forecast</p>
+          </div>
+        </div>
+        <div class="pipe-arrow" aria-hidden="true">→</div>
+        <div class="pipe-step">
+          <span class="pipe-num mono">04</span>
+          <div>
+            <h3>Solution Report</h3>
+            <p>Targeted care &amp; treatment roadmap</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden canvas for client-side chromatic signature extraction -->
+  <canvas id="sampler-canvas" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
